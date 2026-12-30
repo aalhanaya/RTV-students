@@ -231,7 +231,7 @@ var PROJECTS = [
 var PLAY_SVG = '<svg width="38" height="38" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#ffffff"/></svg>';
 
 function driveViewUrl(p){ return "https://drive.google.com/file/d/" + p.fileId + "/view?usp=drive_web"; }
-function drivePreviewUrl(p){ return "https://drive.google.com/file/d/" + p.fileId + "/preview?autoplay=1"; }
+function drivePreviewUrl(p){ return "https://drive.google.com/file/d/" + p.fileId + "/preview"; }
 function driveThumbUrl(p){ return "https://drive.google.com/thumbnail?id=" + p.fileId + "&sz=w1280"; }
 function byId(id){ return document.getElementById(id); }
 function projectById(id){ for (var i=0;i<PROJECTS.length;i++) if (PROJECTS[i].id===id) return PROJECTS[i]; return PROJECTS[0]; }
