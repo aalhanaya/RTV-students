@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>معرض مشاريع التخرج 1448هـ — قسم الإذاعة والتلفزيون</title>
+<meta name="description" content="مشاريع تخرج طلاب قسم الإذاعة والتلفزيون للعام الجامعي 1448هـ، من الفكرة الأولى إلى الشاشة">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Harmattan:wght@400;500;600;700&family=Rakkas&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Harmattan", "Segoe UI", Tahoma, Arial, sans-serif;
+    background: linear-gradient(160deg, #0a1f3c 0%, #0d2b52 55%, #07332f 100%);
+    color: #f4f7fa; text-align: center; padding: 24px;
+  }
+  .card { max-width: 560px; width: 100%; }
+  .college { color: #7fd8cf; font-size: 1.15rem; font-weight: 600; }
+  .dept { color: #ffffff; font-size: 1.5rem; font-weight: 700; margin-top: 2px; }
+  h1 {
+    font-family: "Rakkas", "Harmattan", serif;
+    font-size: clamp(2.4rem, 8vw, 3.6rem); line-height: 1.35; font-weight: 400;
+    color: #e8c268; margin: 22px 0 6px;
+  }
+  .tagline { font-size: 1.2rem; color: #d7e3ef; }
+  .status { margin: 26px 0 8px; font-size: 1.1rem; color: #9fd9d2; }
+  .spinner {
+    width: 34px; height: 34px; margin: 14px auto 4px;
+    border: 4px solid rgba(127,216,207,.25); border-top-color: #e8c268;
+    border-radius: 50%; animation: spin 0.9s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .choices { margin-top: 28px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .choices a {
+    display: inline-block; min-width: 170px; padding: 13px 22px;
+    border-radius: 14px; text-decoration: none; font-size: 1.2rem; font-weight: 700;
+  }
+  .btn-desktop { background: #e8c268; color: #0a1f3c; }
+  .btn-mobile { background: rgba(127,216,207,.14); color: #a9e6de; border: 2px solid #2aa79b; }
+  .hint { margin-top: 18px; font-size: 1rem; color: #a9bccd; }
+</style>
+<script>
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    var forced = params.get('v');
+    if (forced === 'mobile' || forced === 'desktop') {
+      window.location.replace(forced + '.html');
+      return;
+    }
+    var ua = navigator.userAgent || '';
+    var isMobileUA = /Android|webOS|iPhone|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
+    var isTabletUA = /iPad|Tablet/i.test(ua);
+    var narrow = Math.min(window.innerWidth || 9999, (window.screen && window.screen.width) || 9999) <= 820;
+    var touch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+    var target = (isMobileUA || (narrow && touch) || (narrow && !isTabletUA)) ? 'mobile.html' : 'desktop.html';
+    window.addEventListener('DOMContentLoaded', function () {
+      var el = document.getElementById('status');
+      if (el) el.textContent = target === 'mobile.html' ? 'جارٍ فتح نسخة الجوال…' : 'جارٍ فتح نسخة الكمبيوتر…';
+    });
+    setTimeout(function () { window.location.replace(target); }, 650);
+  })();
+</script>
+</head>
+<body>
+  <main class="card">
+    <p class="college">كلية الإعلام والاتصال</p>
+    <p class="dept">قسم الإذاعة والتلفزيون</p>
+    <h1>معرض مشاريع التخرج 1448هـ</h1>
+    <p class="tagline">مشاريع تخرج طلاب قسم الإذاعة والتلفزيون للعام الجامعي 1448هـ، من الفكرة الأولى إلى الشاشة</p>
+    <div class="spinner" aria-hidden="true"></div>
+    <p class="status" id="status">جارٍ تجهيز النسخة المناسبة لجهازك…</p>
+    <nav class="choices" aria-label="اختيار نسخة العرض يدويًا">
+      <a class="btn-desktop" href="desktop.html">نسخة الكمبيوتر</a>
+      <a class="btn-mobile" href="mobile.html">نسخة الجوال</a>
+    </nav>
+    <p class="hint">إن لم تُفتح النسخة المناسبة تلقائيًا، اخترها من الزرين أعلاه.</p>
+    <noscript><p class="hint">المتصفح لا يدعم التوجيه التلقائي؛ اختر نسخة الكمبيوتر أو الجوال من الزرين أعلاه.</p></noscript>
+  </main>
+</body>
+</html>

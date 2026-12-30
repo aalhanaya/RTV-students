@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>معرض مشاريع التخرج 1448هـ — نسخة الجوال</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Rakkas&family=Mada:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#0b2a4a;
+    --navy-2:#103a63;
+    --teal:#0e8a8a;
+    --teal-bright:#17b6b2;
+    --teal-tint:#e3f4f3;
+    --gold:#c9962e;
+    --gold-bright:#e8b84b;
+    --gold-tint:#faf1dc;
+    --ink:#16324f;
+    --muted:#5b7186;
+    --paper:#f4f8fa;
+    --card:#ffffff;
+    --line:#dce8ee;
+    --radius:20px;
+    --font-display:"Rakkas","Traditional Arabic","Simplified Arabic",serif;
+    --font-body:"Mada","Segoe UI",Tahoma,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--font-body);font-size:16px;line-height:1.75;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button{font-family:inherit;cursor:pointer}
+  .wrap{max-width:600px;margin:0 auto;padding:0 16px}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:
+      radial-gradient(420px 240px at 85% -60px,rgba(23,182,178,.45),transparent 65%),
+      radial-gradient(360px 220px at 8% 110%,rgba(232,184,75,.35),transparent 65%),
+      linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 58%,#0d4a63 100%);
+    color:#fff;padding:30px 0 26px;position:relative;overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;inset-inline:0;bottom:0;height:4px;
+    background:linear-gradient(90deg,var(--teal-bright),var(--gold-bright),var(--teal-bright));
+  }
+  .hero .uni{font-size:.86rem;font-weight:600;color:#bfe6e4;margin:0}
+  .hero .dept{font-size:.86rem;font-weight:600;color:#f3d896;margin:0 0 10px}
+  .hero h1{
+    font-family:var(--font-display);font-weight:400;
+    font-size:clamp(2.5rem,11vw,3.6rem);line-height:1.35;margin:0;color:#fff;
+  }
+  .hero h1 .yr{color:var(--gold-bright)}
+  .hero .tagline{margin:6px 0 18px;font-size:1.02rem;color:#e6f2f6;max-width:34ch}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:8px}
+  .hero-stats span{
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);
+    border-radius:999px;padding:5px 14px;font-size:.88rem;font-weight:700;color:#fff;
+  }
+  .hero-stats b{color:var(--gold-bright);font-weight:900}
+
+  /* ---------- Controls ---------- */
+  .controls{
+    position:sticky;top:0;z-index:30;background:rgba(244,248,250,.96);
+    backdrop-filter:blur(8px);padding:14px 0 10px;border-bottom:1px solid var(--line);
+  }
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#e7eff3;border-radius:16px;padding:5px}
+  .tabs button{
+    border:0;background:transparent;border-radius:12px;min-height:52px;
+    font-size:1.05rem;font-weight:800;color:var(--muted);padding:6px 4px;line-height:1.4;
+  }
+  .tabs button small{display:block;font-size:.78rem;font-weight:600}
+  .tabs button[aria-selected="true"]{
+    background:linear-gradient(150deg,var(--navy),var(--navy-2));color:#fff;
+    box-shadow:0 6px 16px rgba(11,42,74,.28);
+  }
+  .tabs button[aria-selected="true"] small{color:#bfe6e4}
+  .search{margin-top:12px;position:relative}
+  .search input{
+    width:100%;height:54px;border:2px solid var(--line);border-radius:16px;
+    background:#fff;padding:0 48px 0 16px;font-family:inherit;font-size:1rem;color:var(--ink);
+    outline:none;
+  }
+  .search input:focus{border-color:var(--teal)}
+  .search svg{position:absolute;inset-inline-start:16px;top:50%;transform:translateY(-50%);width:22px;height:22px;stroke:var(--teal)}
+  .chips{display:flex;gap:8px;margin-top:12px}
+  .chips button{
+    flex:1;min-height:48px;border-radius:999px;border:2px solid var(--line);
+    background:#fff;font-size:.98rem;font-weight:800;color:var(--muted);padding:4px 6px;
+  }
+  .chips button[aria-pressed="true"]{
+    background:var(--teal-tint);border-color:var(--teal);color:#0a5f63;
+  }
+  .count-line{margin:14px 2px 4px;color:var(--muted);font-size:.92rem;font-weight:600}
+
+  /* ---------- Cards ---------- */
+  .list{display:flex;flex-direction:column;gap:22px;padding:10px 0 8px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;box-shadow:0 10px 28px rgba(11,42,74,.08);
+  }
+  .cover{
+    position:relative;display:block;width:100%;border:0;padding:0;text-align:start;
+    aspect-ratio:16/9;overflow:hidden;background:var(--teal-tint);
+  }
+  .cover .art{position:absolute;inset:0}
+  .cover .art svg{width:100%;height:100%;display:block}
+  .cover .film{
+    position:absolute;top:0;bottom:0;inset-inline-start:0;width:22px;
+    background:rgba(11,42,74,.10);
+    background-image:radial-gradient(circle at 50% 50%,rgba(255,255,255,.95) 4.5px,transparent 5px);
+    background-size:22px 30px;background-position:center 8px;
+  }
+  .cover .cover-title{
+    position:absolute;inset-inline:44px 20px;top:16px;
+    font-family:var(--font-display);font-size:clamp(1.9rem,8.5vw,2.6rem);
+    line-height:1.4;color:var(--navy);
+  }
+  .cover .cover-sub{
+    position:absolute;inset-inline:44px 20px;top:auto;bottom:16px;
+    font-size:.9rem;font-weight:700;color:#0a5f63;
+  }
+  .play-btn{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:84px;height:84px;border-radius:50%;
+    background:linear-gradient(150deg,var(--gold-bright),var(--gold));
+    border:4px solid #fff;box-shadow:0 12px 30px rgba(160,110,20,.45);
+    display:grid;place-items:center;
+  }
+  .play-btn::before{
+    content:"";position:absolute;inset:-14px;border-radius:50%;
+    border:2px solid rgba(201,150,46,.55);animation:pulse 2.2s ease-out infinite;
+  }
+  @keyframes pulse{0%{transform:scale(.82);opacity:1}70%{transform:scale(1.12);opacity:0}100%{opacity:0}}
+  .play-btn svg{width:34px;height:34px;fill:#fff;margin-inline-start:5px}
+  .cover:active .play-btn{transform:translate(-50%,-50%) scale(.94)}
+  .group-badge{
+    position:absolute;bottom:14px;inset-inline-end:14px;z-index:2;
+    background:var(--navy);color:#fff;font-size:.8rem;font-weight:800;
+    border-radius:999px;padding:3px 12px;line-height:1.6;
+  }
+  .group-badge.g2{background:#0a6b6b}
+
+  /* player */
+  .player-box{position:relative;aspect-ratio:16/9;background:#eef6f7}
+  .player-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#eef6f7}
+  .player-loading{
+    position:absolute;inset:0;display:grid;place-items:center;text-align:center;
+    color:#0a5f63;font-weight:800;padding:20px;background:
+      radial-gradient(300px 160px at 80% 0%,rgba(23,182,178,.25),transparent 65%),
+      linear-gradient(150deg,#ffffff,var(--teal-tint));
+  }
+  .player-actions{display:flex;gap:8px;padding:12px 14px 0}
+  .btn-drive,.btn-stop{
+    flex:1;min-height:52px;border-radius:14px;font-size:.98rem;font-weight:800;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    text-decoration:none;padding:6px 10px;text-align:center;line-height:1.5;
+  }
+  .btn-drive{background:linear-gradient(150deg,var(--navy),var(--navy-2));color:#fff;border:0}
+  .btn-stop{background:#fff;color:var(--muted);border:2px solid var(--line);flex:0 0 118px}
+
+  .card-body{padding:16px 18px 18px}
+  .card h2{
+    font-family:var(--font-display);font-weight:400;font-size:1.85rem;
+    line-height:1.45;margin:0;color:var(--navy);
+  }
+  .meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:.9rem;font-weight:700;margin:2px 0 10px}
+  .meta .dot{color:var(--gold)}
+  .students{margin:0 0 14px;color:var(--ink);font-size:.97rem}
+  .students b{color:#0a5f63}
+  .card-actions{display:flex;gap:8px}
+  .btn-play,.btn-details{
+    flex:1;min-height:56px;border-radius:14px;font-size:1.02rem;font-weight:900;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:6px 10px;
+  }
+  .btn-play{background:linear-gradient(150deg,var(--gold-bright),var(--gold));color:#fff;border:0;box-shadow:0 8px 20px rgba(160,110,20,.35)}
+  .btn-play svg{width:18px;height:18px;fill:#fff}
+  .btn-details{background:var(--teal-tint);color:#0a5f63;border:2px solid #bfe3e1}
+
+  /* ---------- Empty states ---------- */
+  .empty{
+    text-align:center;background:#fff;border:2px dashed #c4d9e2;border-radius:var(--radius);
+    padding:44px 24px;margin:18px 0 8px;
+  }
+  .empty .big{font-family:var(--font-display);font-size:2.1rem;color:var(--navy);line-height:1.5;margin:0 0 6px}
+  .empty p{margin:0;color:var(--muted);font-weight:600}
+  .empty .reel{width:74px;height:74px;margin:0 auto 14px;display:block}
+
+  footer{padding:26px 0 34px;text-align:center;color:var(--muted);font-size:.9rem;font-weight:600}
+  footer .f-title{font-family:var(--font-display);font-size:1.5rem;color:var(--navy);line-height:1.5}
+
+  /* ---------- Detail overlay ---------- */
+  .detail{
+    position:fixed;inset:0;z-index:60;background:var(--paper);overflow-y:auto;
+    display:none;
+  }
+  .detail.open{display:block}
+  .detail-bar{
+    position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;
+    background:rgba(244,248,250,.97);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);padding:10px 16px;
+  }
+  .detail-bar .back{
+    min-width:52px;min-height:52px;border-radius:14px;border:2px solid var(--line);
+    background:#fff;display:grid;place-items:center;padding:0;
+  }
+  .detail-bar .back svg{width:24px;height:24px;stroke:var(--navy)}
+  .detail-bar .bar-title{font-family:var(--font-display);font-size:1.45rem;color:var(--navy);line-height:1.4}
+  .detail-inner{max-width:600px;margin:0 auto;padding:16px 16px 40px}
+  .detail .stage{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 28px rgba(11,42,74,.10);background:#fff}
+  .detail h2{font-family:var(--font-display);font-weight:400;font-size:2.4rem;line-height:1.45;color:var(--navy);margin:20px 0 2px}
+  .detail .hint{color:#0a5f63;font-weight:800;margin:0 0 4px}
+  .info-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:16px}
+  .info-card h3{margin:0 0 10px;font-size:1.05rem;font-weight:900;color:var(--navy)}
+  .info-card h3::after{content:"";display:block;width:44px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--gold-bright),var(--teal-bright));margin-top:6px}
+  .names{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .names li{
+    background:var(--teal-tint);border-radius:12px;padding:10px 12px;
+    font-weight:700;font-size:.96rem;line-height:1.6;
+  }
+  .kv{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-weight:700}
+  .kv:last-child{border-bottom:0}
+  .kv span:first-child{color:var(--muted)}
+  .detail .btn-drive{width:100%;margin-top:16px;min-height:58px;font-size:1.05rem}
+
+  @media (prefers-reduced-motion:reduce){
+    .play-btn::before{animation:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="uni">جامعة الإمام محمد بن سعود الإسلامية · كلية الإعلام والاتصال</p>
+    <p class="dept">قسم الإذاعة والتلفزيون</p>
+    <h1>معرض مشاريع التخرج <span class="yr">1448هـ</span></h1>
+    <p class="tagline">مشاريع تخرج طلاب قسم الإذاعة والتلفزيون للعام الجامعي 1448هـ، من الفكرة الأولى إلى الشاشة.</p>
+    <div class="hero-stats">
+      <span><b>6</b> مشاريع</span>
+      <span>شعبة <b>485</b></span>
+      <span>مجموعتان</span>
+      <span>إشراف د. طارق الشدوخي</span>
+    </div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="الفصل الدراسي">
+      <button type="button" role="tab" id="tab1" aria-selected="true">الفصل الأول<small>6 مشاريع</small></button>
+      <button type="button" role="tab" id="tab2" aria-selected="false">الفصل الثاني<small>يتم تعبئتها لاحقًا</small></button>
+    </div>
+    <div id="tools">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="searchInput" type="search" placeholder="ابحث باسم المشروع أو الطالب…" aria-label="البحث في المشاريع" />
+      </div>
+      <div class="chips" role="group" aria-label="التصفية حسب المجموعة">
+        <button type="button" data-group="all" aria-pressed="true">كل المشاريع</button>
+        <button type="button" data-group="1" aria-pressed="false">المجموعة الأولى</button>
+        <button type="button" data-group="2" aria-pressed="false">المجموعة الثانية</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <p class="count-line" id="countLine" aria-live="polite"></p>
+  <div class="list" id="list"></div>
+  <div id="emptyBox"></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-title">قسم الإذاعة والتلفزيون</div>
+    كلية الإعلام والاتصال · جامعة الإمام محمد بن سعود الإسلامية<br />
+    معرض مشاريع التخرج للعام الجامعي 1448هـ
+  </div>
+</footer>
+
+<!-- Full-screen project detail -->
+<section class="detail" id="detail" aria-hidden="true" aria-label="تفاصيل المشروع">
+  <div class="detail-bar">
+    <button type="button" class="back" id="detailBack" aria-label="رجوع إلى المعرض">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+    <div class="bar-title" id="detailBarTitle"></div>
+  </div>
+  <div class="detail-inner" id="detailInner"></div>
+</section>
+
+<script>
+var GROUPS = {
+  1: { label: "المجموعة الأولى", students: ["سلمان الغامدي","تركي الحربي","راكان الدوسري","سيف القرشي","محمد الحربي","فيصل الطريقي"] },
+  2: { label: "المجموعة الثانية", students: ["جواد الشهري","عبدالرحمن هزازي","عبدالكريم العازمي","عبدالله الكاف","نايف العثمان"] }
+};
+var PROJECTS = [
+  { id:1, title:"اليوم الوطني", group:1, fileId:"1sCrZWk70HF_Hj6cqPHfJS4zgVDc6yZ_S", hue:0 },
+  { id:2, title:"رفيق درب", group:1, fileId:"1Xg417__Ot2wqP04E6c9Y5-05QZYLn3sB", hue:1 },
+  { id:3, title:"عالم الخيل", group:1, fileId:"10yWjRehtrEVYPvyU0t1APke-O0Mm8dft", hue:2 },
+  { id:4, title:"اليوم الوطني", group:2, fileId:"14q35qZ2L91qi5ULxppV0gj4vrC_Ijxo7", hue:3 },
+  { id:5, title:"الرياض الخضراء", group:2, fileId:"1NEiv_harz4_yOiZBhcua-T-BBJa_FKM9", hue:4 },
+  { id:6, title:"تغطية سوق الزل", group:2, fileId:"1gRFq1ck_raqh_dnPg7Yt4mnxHrp-wtsl", hue:5 }
+];
+var SUPERVISOR = "د. طارق الشدوخي";
+var SECTION = "485";
+
+/* Light cover art variations within the navy / teal / gold identity */
+var COVERS = [
+  { a:"#e8f6f3", b:"#cdeee9", ring:"#17b6b2", wave:"#0e8a8a" },
+  { a:"#fdf6e3", b:"#f7e8c3", ring:"#e8b84b", wave:"#c9962e" },
+  { a:"#eaf1f9", b:"#d3e4f2", ring:"#2f6ea5", wave:"#103a63" },
+  { a:"#e6f4fb", b:"#c9e7f5", ring:"#17b6b2", wave:"#0d4a63" },
+  { a:"#eef7ea", b:"#d8eccd", ring:"#3f9e6e", wave:"#0e8a8a" },
+  { a:"#fdf1e0", b:"#f6ddba", ring:"#d98a2b", wave:"#b06a1e" }
+];
+
+function coverArt(p){
+  var c = COVERS[p.hue % COVERS.length];
+  var uid = "g" + p.id + "-" + Math.random().toString(36).slice(2,7);
+  return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+    '<defs><linearGradient id="' + uid + '" x1="0" y1="0" x2="1" y2="1">' +
+    '<stop offset="0" stop-color="' + c.a + '"/><stop offset="1" stop-color="' + c.b + '"/></linearGradient></defs>' +
+    '<rect width="640" height="360" fill="url(#' + uid + ')"/>' +
+    '<circle cx="545" cy="58" r="118" fill="none" stroke="' + c.ring + '" stroke-width="2.5" opacity=".45"/>' +
+    '<circle cx="545" cy="58" r="82" fill="none" stroke="' + c.ring + '" stroke-width="2.5" opacity=".6"/>' +
+    '<circle cx="545" cy="58" r="46" fill="none" stroke="' + c.ring + '" stroke-width="2.5" opacity=".8"/>' +
+    '<circle cx="545" cy="58" r="9" fill="' + c.ring + '"/>' +
+    '<circle cx="78" cy="330" r="96" fill="none" stroke="' + c.ring + '" stroke-width="2" opacity=".35"/>' +
+    '<circle cx="78" cy="330" r="60" fill="none" stroke="' + c.ring + '" stroke-width="2" opacity=".5"/>' +
+    '<path d="M0 300 Q 80 268 160 300 T 320 300 T 480 300 T 640 300" fill="none" stroke="' + c.wave + '" stroke-width="3" opacity=".35"/>' +
+    '<path d="M0 326 Q 80 296 160 326 T 320 326 T 480 326 T 640 326" fill="none" stroke="' + c.wave + '" stroke-width="3" opacity=".22"/>' +
+    '</svg>';
+}
+
+function coverHTML(p){
+  return '<span class="art">' + coverArt(p) + '</span>' +
+    '<span class="film" aria-hidden="true"></span>' +
+    '<span class="group-badge' + (p.group === 2 ? " g2" : "") + '">' + GROUPS[p.group].label + '</span>' +
+    '<span class="cover-title">' + p.title + '</span>' +
+    '<span class="play-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>' +
+    '<span class="cover-sub">اضغط للتشغيل داخل الصفحة</span>';
+}
+
+function driveViewUrl(p){ return "https://drive.google.com/file/d/" + p.fileId + "/view?usp=drive_web"; }
+function drivePreviewUrl(p){ return "https://drive.google.com/file/d/" + p.fileId + "/preview"; }
+
+/* Replace a cover stage with the embedded Drive player, in place. */
+function openPreview(stage, p){
+  stage.innerHTML =
+    '<div class="player-box">' +
+      '<div class="player-loading" data-loading>جارٍ تحميل المعاينة…<br>«' + p.title + '»</div>' +
+      '<iframe src="' + drivePreviewUrl(p) + '" title="معاينة مشروع ' + p.title + '"' +
+      ' allow="autoplay; fullscreen; encrypted-media; picture-in-picture"' +
+      ' allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>' +
+    '</div>' +
+    '<div class="player-actions">' +
+      '<a class="btn-drive" href="' + driveViewUrl(p) + '" target="_blank" rel="noopener">فتح المعاينة في Google Drive</a>' +
+      '<button type="button" class="btn-stop" data-stop>إيقاف</button>' +
+    '</div>';
+  var frame = stage.querySelector("iframe");
+  var loading = stage.querySelector("[data-loading]");
+  frame.addEventListener("load", function(){ if (loading) loading.style.display = "none"; });
+  /* If the embed is blocked the loading note would linger behind the frame;
+     the Drive button above stays visible either way as the clear fallback. */
+  setTimeout(function(){
+    if (loading && loading.style.display !== "none") {
+      loading.innerHTML = "إن لم تظهر المعاينة هنا، اضغط «فتح المعاينة في Google Drive» بالأسفل.";
+    }
+  }, 9000);
+  stage.querySelector("[data-stop]").addEventListener("click", function(){
+    stage.innerHTML = "";
+    stage.appendChild(makeCover(p, stage));
+  });
+}
+
+function makeCover(p, stage){
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "cover";
+  btn.setAttribute("aria-label", "تشغيل معاينة مشروع " + p.title);
+  btn.innerHTML = coverHTML(p);
+  btn.addEventListener("click", function(){ openPreview(stage, p); });
+  return btn;
+}
+
+var state = { semester: 1, group: "all", query: "" };
+var listEl = document.getElementById("list");
+var emptyEl = document.getElementById("emptyBox");
+var countEl = document.getElementById("countLine");
+
+function normalize(s){
+  return (s || "").replace(/[ً-ٰٟ]/g, "").replace(/[إأآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").trim().toLowerCase();
+}
+
+function reelSVG(){
+  return '<svg class="reel" viewBox="0 0 100 100" aria-hidden="true">' +
+    '<circle cx="50" cy="50" r="44" fill="none" stroke="#0e8a8a" stroke-width="4"/>' +
+    '<circle cx="50" cy="50" r="9" fill="#c9962e"/>' +
+    '<circle cx="50" cy="24" r="10" fill="none" stroke="#103a63" stroke-width="4"/>' +
+    '<circle cx="73" cy="63" r="10" fill="none" stroke="#103a63" stroke-width="4"/>' +
+    '<circle cx="27" cy="63" r="10" fill="none" stroke="#103a63" stroke-width="4"/></svg>';
+}
+
+function render(){
+  listEl.innerHTML = "";
+  emptyEl.innerHTML = "";
+
+  if (state.semester === 2) {
+    countEl.textContent = "";
+    emptyEl.innerHTML = '<div class="empty">' + reelSVG() +
+      '<p class="big">الفصل الثاني</p>' +
+      '<p>مشاريع الفصل الثاني يتم تعبئتها لاحقًا، وستظهر هنا فور اعتمادها.</p></div>';
+    return;
+  }
+
+  var q = normalize(state.query);
+  var shown = PROJECTS.filter(function(p){
+    if (state.group !== "all" && String(p.group) !== state.group) return false;
+    if (!q) return true;
+    var hay = normalize(p.title + " " + GROUPS[p.group].label + " " + GROUPS[p.group].students.join(" "));
+    return hay.indexOf(q) !== -1;
+  });
+
+  countEl.textContent = shown.length
+    ? "عرض " + shown.length + " من 6 مشاريع · الفصل الأول · شعبة " + SECTION
+    : "";
+
+  if (!shown.length) {
+    emptyEl.innerHTML = '<div class="empty">' + reelSVG() +
+      '<p class="big">لا نتائج مطابقة</p>' +
+      '<p>جرّب كلمة بحث أخرى أو غيّر تصفية المجموعة.</p></div>';
+    return;
+  }
+
+  shown.forEach(function(p){
+    var card = document.createElement("article");
+    card.className = "card";
+
+    var stage = document.createElement("div");
+    stage.appendChild(makeCover(p, stage));
+    card.appendChild(stage);
+
+    var body = document.createElement("div");
+    body.className = "card-body";
+    body.innerHTML =
+      '<h2>' + p.title + '</h2>' +
+      '<div class="meta"><span>' + GROUPS[p.group].label + '</span><span class="dot">●</span>' +
+      '<span>شعبة ' + SECTION + '</span><span class="dot">●</span>' +
+      '<span>إشراف ' + SUPERVISOR + '</span></div>' +
+      '<p class="students"><b>الطلاب:</b> ' + GROUPS[p.group].students.join("، ") + '</p>' +
+      '<div class="card-actions">' +
+        '<button type="button" class="btn-play" data-play>' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>تشغيل المعاينة</button>' +
+        '<button type="button" class="btn-details" data-details>تفاصيل المشروع</button>' +
+      '</div>';
+    card.appendChild(body);
+
+    body.querySelector("[data-play]").addEventListener("click", function(){
+      openPreview(stage, p);
+      stage.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    body.querySelector("[data-details]").addEventListener("click", function(){
+      openDetail(p);
+    });
+
+    listEl.appendChild(card);
+  });
+}
+
+/* ---------- Detail ---------- */
+var detailEl = document.getElementById("detail");
+var detailInner = document.getElementById("detailInner");
+var detailBarTitle = document.getElementById("detailBarTitle");
+
+function openDetail(p){
+  detailBarTitle.textContent = p.title;
+  detailInner.innerHTML =
+    '<div class="stage" id="detailStage"></div>' +
+    '<h2>' + p.title + '</h2>' +
+    '<p class="hint">اضغط زر التشغيل لمشاهدة المعاينة داخل الصفحة</p>' +
+    '<div class="meta"><span>' + GROUPS[p.group].label + '</span><span class="dot">●</span>' +
+    '<span>شعبة ' + SECTION + '</span><span class="dot">●</span><span>الفصل الأول</span></div>' +
+    '<div class="info-card"><h3>طلاب ' + GROUPS[p.group].label + '</h3>' +
+      '<ul class="names">' + GROUPS[p.group].students.map(function(n){ return "<li>" + n + "</li>"; }).join("") + '</ul></div>' +
+    '<div class="info-card"><h3>بيانات المشروع</h3>' +
+      '<div class="kv"><span>المشرف</span><span>' + SUPERVISOR + '</span></div>' +
+      '<div class="kv"><span>الشعبة</span><span>' + SECTION + '</span></div>' +
+      '<div class="kv"><span>المجموعة</span><span>' + GROUPS[p.group].label + '</span></div>' +
+      '<div class="kv"><span>الفصل الدراسي</span><span>الفصل الأول · 1448هـ</span></div>' +
+      '<div class="kv"><span>القسم</span><span>الإذاعة والتلفزيون</span></div>' +
+    '</div>' +
+    '<a class="btn-drive" href="' + driveViewUrl(p) + '" target="_blank" rel="noopener">فتح المعاينة في Google Drive</a>';
+
+  var stage = document.getElementById("detailStage");
+  stage.appendChild(makeCover(p, stage));
+
+  detailEl.classList.add("open");
+  detailEl.setAttribute("aria-hidden", "false");
+  detailEl.scrollTop = 0;
+  document.body.style.overflow = "hidden";
+}
+
+function closeDetail(){
+  detailEl.classList.remove("open");
+  detailEl.setAttribute("aria-hidden", "true");
+  detailInner.innerHTML = ""; /* removes any playing iframe */
+  document.body.style.overflow = "";
+}
+document.getElementById("detailBack").addEventListener("click", closeDetail);
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape" && detailEl.classList.contains("open")) closeDetail();
+});
+
+/* ---------- Controls wiring ---------- */
+var tab1 = document.getElementById("tab1");
+var tab2 = document.getElementById("tab2");
+var tools = document.getElementById("tools");
+function setSemester(n){
+  state.semester = n;
+  tab1.setAttribute("aria-selected", n === 1 ? "true" : "false");
+  tab2.setAttribute("aria-selected", n === 2 ? "true" : "false");
+  tools.style.display = n === 1 ? "" : "none";
+  render();
+}
+tab1.addEventListener("click", function(){ setSemester(1); });
+tab2.addEventListener("click", function(){ setSemester(2); });
+
+document.getElementById("searchInput").addEventListener("input", function(e){
+  state.query = e.target.value;
+  render();
+});
+
+var chipBtns = document.querySelectorAll(".chips button");
+chipBtns.forEach(function(btn){
+  btn.addEventListener("click", function(){
+    chipBtns.forEach(function(b){ b.setAttribute("aria-pressed", "false"); });
+    btn.setAttribute("aria-pressed", "true");
+    state.group = btn.getAttribute("data-group");
+    render();
+  });
+});
+
+render();
+</script>
+</body>
+</html>
